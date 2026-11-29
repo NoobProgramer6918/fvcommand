@@ -10,6 +10,14 @@ Rough guide. Don't stress too much, but do follow the branch stuff below — tha
 - `cargo run` — opens a small native window that just says "Hello World!". It's still the skeleton: no microphone, wake word, or transcription yet, and it needs a real desktop session (not headless/CI)
 - Logging goes to the console at `info` by default; set `RUST_LOG=debug` on Linux/bash (or `$env:RUST_LOG="debug"` in PowerShell) for more detail
 
+## Reading project docs
+
+- Create the docs and open them with:
+  ```shell
+  cargo doc --no-deps --document-private-items --open
+  ```
+- Read the docs.
+
 ## Platform support
 
 Windows and Linux are the supported targets (Windows first, Linux close behind). Keep it that way:

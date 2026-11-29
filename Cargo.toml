@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 cera = "0.7.4"
 cpal = "0.18.2"
+dirs = "7.0.0"
 eframe = "0.37.0"
 egui = "0.37.0"
 env_logger = "0.11.11"
