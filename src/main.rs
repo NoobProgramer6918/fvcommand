@@ -1,3 +1,4 @@
+mod config;
 mod ui;
 
 use log::{debug, error, info, warn};
@@ -15,6 +16,9 @@ fn main() {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
     info!("Logger initialized!");
     info!("Starting...");
+
+    info!("Starting init config...");
+    config::init_config();
 
     info!("Starting UI!");
     ui::main();
