@@ -1,3 +1,2 @@
-pub mod ui_windows {
-    pub mod test_win;
-}
+//! Single module that includes all the ui window functions
+pub mod test_win;

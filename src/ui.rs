@@ -3,7 +3,7 @@ mod ui_windows;
 use eframe::egui;
 use egui::Style;
 use log::info;
-use ui_windows::ui_windows as ui_win;
+use ui_windows as ui_win;
 
 const WINDOW_WIDTH: f32 = 420.0;
 const WINDOW_HEIGHT: f32 = 520.0;
@@ -11,6 +11,8 @@ const CARD_MARGIN: f32 = 6.0;
 const CARD_RADIUS: f32 = 12.0;
 const CLOSE_BUTTON_SIZE: f32 = 22.0;
 
+
+/// Initializes the ui
 pub fn main() {
     info!("Ran UI!");
     let viewport = egui::ViewportBuilder::default()
@@ -37,6 +39,7 @@ pub fn main() {
 #[derive(Default)]
 pub struct EguiApp {}
 
+/// Egui app or smth
 impl EguiApp {
     fn new(_cc: &eframe::CreationContext<'_>) -> Self {
         // Customize egui here with cc.egui_ctx.set_fonts and cc.egui_ctx.set_global_style.
@@ -47,12 +50,14 @@ impl EguiApp {
     }
 }
 
+/// Egui app or smth
 impl eframe::App for EguiApp {
     fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
         // Fully transparent so only the rounded card is drawn.
         [0.0, 0.0, 0.0, 0.0]
     }
-
+    /// Main ui logic, initializes some more stuff and runs an ui function,
+    /// like `ui_win::test_win::test_win()`
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
 
@@ -64,7 +69,7 @@ impl eframe::App for EguiApp {
                     .rect_filled(card, CARD_RADIUS, egui::Color32::from_rgb(32, 32, 36));
 
                 // Dragging anywhere on the card moves the window.
-                // The close button is added afterwards, so it stays on top.
+                // The close button is added afterward, so it stays on top.
                 let drag = ui
                     .interact(
                         card,

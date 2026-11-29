@@ -1,6 +1,8 @@
+//! Contains a test window, used for testing egui and such.
 use eframe::egui;
 use egui::Ui;
 
+/// The test window function.
 pub fn test_win(ui: &mut egui::Ui) {
     ui.heading("Test");
     let _ = ui.button("Test");
