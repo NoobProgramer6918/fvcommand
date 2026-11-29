@@ -1,1 +1,3 @@
 # Base config.toml
+wakeword = "freevie"
+# IDK what to add here
