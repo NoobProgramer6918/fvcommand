@@ -1,0 +1,101 @@
+# fvcommand example configuration.
+# Copy/adapt this file to your config location:
+#   <config_dir>/n6918/fvcommand/config.toml
+# Relative paths for most settings resolve against this file's directory.
+# Relative model paths resolve against the app data directory instead.
+
+version = 1
+
+[wake_word]
+word = "freevie"
+threshold = 0.5
+cooldown_ms = 1500
+enabled = true
+
+[audio]
+# Empty means the system default input device.
+input_device = ""
+# sample_rate = 16000  # omit to use the device's default rate
+channels = 1
+max_capture_seconds = 8.0
+silence_timeout_seconds = 1.5
+silence_threshold = 0.01
+pre_roll_ms = 300
+
+[transcription]
+model = "models/transcribe/model.bin"
+language = "en"
+threads = 4
+
+[matching]
+mode = "contains"
+case_sensitive = false
+normalize = true
+# Only used when mode = "fuzzy".
+fuzzy_threshold = 0.8
+
+[logging]
+level = "info"
+# file = "fvcommand.log"
+
+# --- Commands ---
+
+[[commands]]
+name = "Open Firefox"
+phrases = ["open firefox", "launch firefox", "start firefox"]
+enabled = true
+
+[commands.action]
+type = "exec"
+program = "firefox"
+args = []
+wait = false
+
+[[commands]]
+name = "Web search"
+phrases = ["search for {query}", "google {query}", "look up {query}"]
+enabled = true
+
+[commands.action]
+type = "open_url"
+url = "https://duckduckgo.com/?q={query}"
+
+[[commands]]
+name = "Lock workstation (Windows only)"
+phrases = ["lock screen", "lock computer"]
+enabled = true
+
+# Windows-only. On Linux, use e.g. "loginctl lock-session" instead.
+[commands.action]
+type = "shell"
+command = "rundll32.exe user32.dll,LockWorkStation"
+wait = false
+
+[[commands]]
+name = "Quit fvcommand"
+phrases = ["quit", "exit", "stop listening"]
+enabled = true
+
+[commands.action]
+type = "builtin"
+name = "quit"
+
+# --- Future / optional sections (not used in the alpha) ---
+
+# [ui]
+# show_window = true
+# always_on_top = false
+# start_minimized = false
+# notifications = true
+
+# [[commands]]
+# name = "Morning routine"
+# phrases = ["good morning"]
+# enabled = true
+#
+# [commands.action]
+# type = "sequence"
+# steps = [
+#   { type = "exec", program = "firefox", args = [] },
+#   { type = "open_url", url = "https://news.ycombinator.com" },
+# ]
