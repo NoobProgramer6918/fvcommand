@@ -6,8 +6,8 @@ Rough guide. Don't stress too much, but do follow the branch stuff below — tha
 
 - Clone the repo
 - Install a recent **stable Rust** toolchain (`rustup update stable` — the project uses edition 2024, so an older rustc won't cut it)
-- `cargo build` — the first build pulls in the GUI, audio, and inference stacks, so it's noticeably slower than a plain toy project. The dependency list and versions live in `Cargo.toml`, with notes in `AGENTS.md`
-- `cargo run` — opens a small, borderless, draggable native window with a placeholder "Test" panel. The voice pipeline (microphone, wake word, transcription) isn't implemented yet, and the app needs a real desktop session (not headless/CI). On first run this also creates the config file at the OS config directory: `%APPDATA%\n6918\fvcommand\config.toml` on Windows, `~/.config/n6918/fvcommand/config.toml` on Linux. It's seeded from `res/config.toml`; `res/config.example.toml` is a fuller reference. Nothing reads the config values yet, though `get_config_table!` is available for that.
+- `cargo build` — the first build pulls in the GUI, audio, and inference stacks, so it's noticeably slower than a plain toy project. The dependency list and versions live in `Cargo.toml`
+- `cargo run` — opens a small, borderless, draggable native window with a placeholder "Test" panel. The voice pipeline (microphone, wake word, transcription) isn't implemented yet, and the app needs a real desktop session (not headless/CI). On first run this also creates the config file at the OS config directory: `%APPDATA%\n6918\fvcommand\config.toml` on Windows, `~/.config/n6918/fvcommand/config.toml` on Linux. It's seeded from `res/config.toml`; `res/config.example.toml` is a fuller reference. Nothing reads the config values yet, though `config::get_config()` returns a `ProgramConfig` for that.
 - Logging goes to the console at `info` by default; set `RUST_LOG=debug` on Linux/bash (or `$env:RUST_LOG="debug"` in PowerShell) for more detail
 
 ## Reading project docs
@@ -31,14 +31,14 @@ Windows and Linux are the supported targets (Windows first, Linux close behind).
 ## Project layout
 
 - `src/main.rs` — entry point: logger setup, `EXIT_SUCCESS`/`EXIT_FAILURE` + `exit_program`, config init, UI start
-- `src/config.rs` — config path (`config_path!`), config lookup (`config_exists`), first-run creation (`init_config`), and the `get_config_table!` helper
+- `src/config.rs` — config path (`config_path!`), config lookup (`config_exists`), first-run creation (`init_config`), the `ProgramConfig` structs, and `get_config()`
 - `src/ui.rs` — the `eframe`/`egui` app (`EguiApp`): window setup, custom borderless card, drag and close handling
 - `src/ui/ui_windows.rs` — groups the window modules
 - `src/ui/ui_windows/test_win.rs` — placeholder "Test" panel used by the app
 - `res/config.toml` — default config copied to the user's config directory on first run
 - `res/config.example.toml` — fuller commented config reference (commands, audio, transcription, matching, logging)
 
-`.github/` holds CI and Dependabot config. Keep UI code under `src/ui/` and put logic elsewhere as it grows (audio, wake word, transcription), so it stays testable without a window or a mic.
+`.github/` holds CI and Dependabot config. Keep UI code in the `ui` module (`src/ui.rs` plus `src/ui/`) and put logic elsewhere as it grows (audio, wake word, transcription), so it stays testable without a window or a mic.
 
 ## Branching
 
@@ -75,7 +75,7 @@ Every push and PR to `dev` or `main` runs `.github/workflows/ci.yml` on **Ubuntu
 
 Run the same locally before pushing. Clippy warnings don't fail CI, but errors do. Keep `Cargo.lock` committed — CI uses `--locked`, so a stale lockfile fails the build; after editing `Cargo.toml`, run `cargo build` and commit the lockfile bump with the change. A red check on one OS only usually means platform-specific code or missing Linux dev packages. Formatting isn't checked in CI, but run `cargo fmt` before pushing to keep diffs clean.
 
-There are no tests yet, so `cargo test` passes trivially — that doesn't mean logic is covered. Add tests when you add logic.
+There is one test (`config::tests::bundled_configs_parse`) checking that the bundled configs deserialize. That's thin coverage — add tests when you add logic.
 
 [Dependabot](.github/dependabot.yml) opens weekly PRs for crate and GitHub Actions updates against `dev`. They're grouped for minor/patch bumps; review and merge them rather than ignoring them.
 
