@@ -11,7 +11,6 @@ const CARD_MARGIN: f32 = 6.0;
 const CARD_RADIUS: f32 = 12.0;
 const CLOSE_BUTTON_SIZE: f32 = 22.0;
 
-
 /// Initializes the ui
 pub fn main() {
     info!("Ran UI!");
