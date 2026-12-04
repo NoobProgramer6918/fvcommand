@@ -1,3 +1,43 @@
-# Base config.toml
-wakeword = "freevie"
-# IDK what to add here
+# fvcommand base configuration.
+# This file is copied to the user config location on first run.
+# Edit values to match your machine.
+# Relative paths for most settings resolve against this file's directory.
+# Relative model paths resolve against the app data directory instead.
+
+version = 1
+
+# Commands are defined as [[commands]] blocks (see config.example.toml).
+# Omitted here by default; add your own blocks when needed.
+
+[wake_word]
+word = "freevie"
+threshold = 0.5
+cooldown_ms = 1500
+enabled = true
+
+[audio]
+# Empty means the system default input device.
+input_device = ""
+# sample_rate = 16000  # omit to use the device's default rate
+channels = 1
+max_capture_seconds = 8.0
+silence_timeout_seconds = 1.5
+silence_threshold = 0.01
+pre_roll_ms = 300
+
+[transcription]
+# Empty means "use the default model path" (resolved in the app data directory).
+model = ""
+language = "en"
+threads = 4
+
+[matching]
+mode = "contains"
+case_sensitive = false
+normalize = true
+# Only used when mode = "fuzzy".
+fuzzy_threshold = 0.8
+
+[logging]
+level = "info"
+# file = "fvcommand.log"  # optional: also write logs to this file
